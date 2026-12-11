@@ -1,0 +1,26 @@
+services:
+  cloudvault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloudvault-app
+    ports:
+      - "3000:3000"
+      - "3443:3443"
+    environment:
+      - APP_SECURITY_MODE=${APP_SECURITY_MODE:-baseline}
+      - JWT_SECRET=${JWT_SECRET:-cloudvault-dev-secret-2026}
+      - HTTP_PORT=3000
+      - HTTPS_PORT=3443
+      - DATA_DIR=/app/data
+      - CERTS_DIR=/app/certs
+    volumes:
+      - ./data:/app/data
+      - ./certs:/app/certs
+    networks:
+      - cloudvault-isolated
+    restart: unless-stopped
+
+networks:
+  cloudvault-isolated:
+    driver: bridge

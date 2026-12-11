@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudVault — Secure Secret &amp; File Sharing</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CV</div>
+      <div>
+        <h1>CloudVault</h1>
+        <p class="subtitle">Isolated Cloud Secret &amp; File Sharing Workbench</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="mode-badge" class="badge badge-neutral">Checking mode...</span>
+      <span id="user-pill" class="user-pill hidden"></span>
+      <button id="logout-btn" class="btn btn-secondary hidden" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-banner" class="alert hidden" role="status"></div>
+
+    <!-- Auth View -->
+    <section id="auth-section" class="auth-grid">
+      <div class="card">
+        <h2>Sign In to CloudVault</h2>
+        <p class="muted">Authenticate to manage your secrets and encrypted file uploads.</p>
+        <form id="login-form" class="stack">
+          <label>
+            Username
+            <input id="login-username" name="username" type="text" required autocomplete="username" placeholder="alice" />
+          </label>
+          <label>
+            Password
+            <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <button class="btn btn-primary" type="submit">Sign In</button>
+        </form>
+        <div class="demo-box">
+          <strong>Local Lab Accounts:</strong>
+          <ul>
+            <li><code>alice</code> / <code>AlicePass123!</code> (user)</li>
+            <li><code>bob</code> / <code>BobPass123!</code> (user)</li>
+            <li><code>admin</code> / <code>Admin@CloudVault2026!</code> (admin)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Create Account</h2>
+        <p class="muted">Register a new standard workspace account.</p>
+        <form id="register-form" class="stack">
+          <label>
+            Username
+            <input id="reg-username" name="username" type="text" required placeholder="charlie" />
+          </label>
+          <label>
+            Email
+            <input id="reg-email" name="email" type="email" required placeholder="charlie@cloudvault.local" />
+          </label>
+          <label>
+            Password
+            <input id="reg-password" name="password" type="password" required placeholder="Strong password" />
+          </label>
+          <button class="btn btn-secondary" type="submit">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-section" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="secrets-panel" type="button">Secrets Vault</button>
+        <button class="tab" data-tab="files-panel" type="button">File Vault</button>
+        <button class="tab" data-tab="audit-panel" type="button">Audit &amp; System</button>
+      </nav>
+
+      <!-- Secrets Panel -->
+      <div id="secrets-panel" class="panel-grid">
+        <div class="card">
+          <h2>New Secret Note</h2>
+          <form id="secret-form" class="stack">
+            <label>
+              Title
+              <input id="secret-title" type="text" required placeholder="e.g. Staging API Token" />
+            </label>
+            <label>
+              Classification
+              <select id="secret-classification">
+                <option value="Internal">Internal</option>
+                <option value="Confidential" selected>Confidential</option>
+                <option value="Restricted">Restricted</option>
+              </select>
+            </label>
+            <label>
+              Secret Content
+              <textarea id="secret-content" rows="4" required placeholder="Paste credential, key, or secure note..."></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Save Secret</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Your Secrets</h2>
+            <form id="search-form" class="search-row">
+              <input id="search-input" type="search" placeholder="Search title or content..." />
+              <button class="btn btn-secondary" type="submit">Search</button>
+            </form>
+          </div>
+          <div id="search-banner" class="search-banner hidden"></div>
+          <div id="secrets-list" class="list-stack"></div>
+        </div>
+      </div>
+
+      <!-- Files Panel -->
+      <div id="files-panel" class="panel-grid hidden">
+        <div class="card">
+          <h2>Upload File to Vault</h2>
+          <p class="muted">Store sensitive documents, configs, or recovery keys locally.</p>
+          <form id="upload-form" class="stack">
+            <label>
+              Select File
+              <input id="file-input" type="file" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Upload File</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Stored Files</h2>
+          <div id="files-list" class="list-stack"></div>
+        </div>
+      </div>
+
+      <!-- Audit & System Panel -->
+      <div id="audit-panel" class="panel-grid hidden">
+        <div class="card">
+          <h2>System Diagnostics</h2>
+          <pre id="system-info-box" class="code-box">Loading...</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Audit Trail</h2>
+            <button id="refresh-audit-btn" class="btn btn-secondary" type="button">Refresh</button>
+          </div>
+          <div id="audit-list" class="list-stack"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
